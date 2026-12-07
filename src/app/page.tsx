@@ -1,6 +1,6 @@
 import Navbar from "@/components/Navbar";
 import {
-  articles, cvRequest, email, incidentArticle, investigationExample, medium, methods, portrait, profiles, projects,
+  articles, email, heroLandscape, incidentArticle, investigationExample, medium, profiles, projects,
 } from "./portfolio-content";
 
 const publicationDate = new Intl.DateTimeFormat("en-GB", {
@@ -9,6 +9,8 @@ const publicationDate = new Intl.DateTimeFormat("en-GB", {
   year: "numeric",
   timeZone: "UTC",
 });
+
+const cvUrl = "/Smruti-Ranjan-Pradhan-CV.pdf";
 
 const specialties = [
   { name: "Threat Hunting", icon: "shield" },
@@ -34,67 +36,65 @@ function SpecialtyIcon({ icon }: { icon: (typeof specialties)[number]["icon"] })
   );
 }
 
+const trail = ["Observe", "Corroborate", "Assess", "Decide"];
+
+function EvidenceTrail() {
+  return (
+    <div className="evidence-trail" aria-hidden="true">
+      {trail.map((stage) => <span key={stage}>{stage}</span>)}
+    </div>
+  );
+}
+
 export default function Home() {
   return (
     <>
       <a className="skip-link" href="#main">Skip to content</a>
-      <Navbar />
+      <Navbar cvUrl={cvUrl} />
       <main id="main" tabIndex={-1}>
         <section className="hero" aria-labelledby="hero-title">
+          {/* The local derivatives are already optimized and this scenery is decorative. */}
+          {/* eslint-disable-next-line @next/next/no-img-element */}
+          <img className="hero-landscape" src={heroLandscape} srcSet="/hero-landscape-small.webp 800w, /hero-landscape.webp 1672w" sizes="100vw" alt="" fetchPriority="high" />
           <div className="shell hero-layout">
             <div className="hero-copy">
               <p className="identity">Independent Security Researcher</p>
               <h1 id="hero-title">Smruti Ranjan <em>Pradhan</em></h1>
-              <p className="hero-intro">Follow the traces attackers leave behind.</p>
-              <ul className="hero-specialties" aria-label="Specialties">
-                {specialties.map(({ name, icon }) => (
-                  <li key={name}><SpecialtyIcon icon={icon} /><span>{name}</span></li>
-                ))}
-              </ul>
+              <p className="hero-catchline">Every finding needs a trail.</p>
+              <p className="hero-intro">I hunt threats, reconstruct intrusions, and build tools that help security teams verify what happened.</p>
               <div className="actions">
-                <a className="button button-primary" href="#projects">Explore selected work <span aria-hidden="true">↓</span></a>
+                <a className="button button-primary" href="#projects">Explore my work</a>
                 <a className="button button-secondary" href="#research">Read my research</a>
               </div>
             </div>
-            <figure className="hero-portrait">
-              <svg className="portrait-geometry" width="0" height="0" aria-hidden="true" focusable="false">
-                <defs>
-                  <filter id="portrait-feather" x="0" y="0" width="1" height="1" filterUnits="objectBoundingBox" primitiveUnits="objectBoundingBox">
-                    <feMorphology operator="erode" radius=".008 .0107" />
-                    <feGaussianBlur stdDeviation=".0035 .0047" />
-                  </filter>
-                  <mask id="portrait-silhouette" x="0" y="0" width="1" height="1" maskUnits="objectBoundingBox" maskContentUnits="objectBoundingBox" mask-type="alpha">
-                    {/* Coordinates follow the subject outline in the uncropped 720 × 540 reference view. */}
-                    <g filter="url(#portrait-feather)">
-                      <path fill="white" transform="scale(.0013888889 .0018518519)" d="M139 540Q150 517 170 509L204 472Q221 449 242 437Q251 401 273 378Q289 349 322 338L361 322 398 309Q406 305 405 299Q388 289 384 270L377 242 375 224Q366 216 373 198L372 187Q352 175 350 156Q343 144 346 127L350 111Q355 96 369 84Q380 71 397 68Q414 60 427 63L452 58 474 62Q499 64 512 79Q530 92 533 111L537 129Q537 153 523 181L521 183Q524 201 528 219Q531 229 524 238L523 257 522 269Q533 270 541 284L555 301Q575 299 595 309L646 330Q678 345 689 369Q704 395 705 432L708 540Z" />
-                    </g>
-                  </mask>
-                </defs>
-              </svg>
-              {/* The local WebP is pre-sized and renders without inline styles. */}
-              {/* eslint-disable-next-line @next/next/no-img-element */}
-              <img src={portrait} alt="Portrait of Smruti Ranjan Pradhan" width={1120} height={840} fetchPriority="high" />
-            </figure>
+            <EvidenceTrail />
           </div>
         </section>
+
+        <div className="specialties-band">
+          <ul className="shell hero-specialties" aria-label="Areas of practice">
+            {specialties.map(({ name, icon }) => (
+              <li key={name}><SpecialtyIcon icon={icon} /><span>{name}</span></li>
+            ))}
+          </ul>
+        </div>
 
         <section className="section paper" id="projects" tabIndex={-1} aria-labelledby="work-title">
           <div className="shell">
             <div className="section-heading">
               <h2 id="work-title">Selected work</h2>
-              <p>Browse public repos and walkthroughs, and see how I document a finding in a synthetic assessment.</p>
+              <p>Open-source projects and practical examples from threat hunting, intelligence, and web security.</p>
             </div>
             <div className="project-grid">
               {projects.map((item) => (
-                <article className="project" key={item.title}>
+                <article className={`project project-${item.icon}`} key={item.title}>
+                  <div className="project-visual" aria-hidden="true"><SpecialtyIcon icon={item.icon} /></div>
                   <p className="eyebrow">{item.kind}</p>
                   <h3>{item.title}</h3>
-                  <p className="project-question">{item.question}</p>
-                  <p>{item.approach}</p>
-                  <p className="project-artifact">{item.artifact}</p>
+                  <p>{item.description}</p>
                   <div className="project-links">
                     {item.links.map(({ label, href }) => (
-                      <a className="text-link" href={href} key={href}>{label} <span aria-hidden="true">↗</span></a>
+                      <a className="text-link" href={href} key={href}>{label}</a>
                     ))}
                   </div>
                 </article>
@@ -106,11 +106,8 @@ export default function Home() {
         <section className="section method-section" id="method" tabIndex={-1} aria-labelledby="method-title">
           <div className="shell">
             <div className="section-heading">
-              <div>
-                <p className="eyebrow">How I investigate</p>
-                <h2 id="method-title">The work behind a finding</h2>
-              </div>
-              <p>I start with a question the evidence can answer. I look for plausible alternatives and document the limits of what I can conclude.</p>
+              <h2 id="method-title">How I investigate</h2>
+              <p>Start with a question the telemetry can answer. Test the simplest benign explanation and document what would change the decision.</p>
             </div>
             <figure className="investigation-example">
               <figcaption className="eyebrow">Illustrative investigation</figcaption>
@@ -120,16 +117,6 @@ export default function Home() {
                 ))}
               </ol>
             </figure>
-            <div className="method-grid">
-              {methods.map((method) => (
-                <article className="method-item" key={method.title}>
-                  <h3>{method.title}</h3>
-                  <p className="method-question">{method.question}</p>
-                  <p>{method.approach}</p>
-                  <p className="method-output"><strong>What I document</strong>{method.output}</p>
-                </article>
-              ))}
-            </div>
           </div>
         </section>
 
@@ -141,7 +128,7 @@ export default function Home() {
                 <p className="eyebrow">{incidentArticle.category}</p>
                 <h3>{incidentArticle.title}</h3>
                 <p>{incidentArticle.description}</p>
-                <a className="text-link" href={incidentArticle.href}>Read the investigation <span aria-hidden="true">↗</span></a>
+                <a className="text-link" href={incidentArticle.href}>Read the investigation</a>
               </article>
               <div className="reading-list" id="writing">
                 {articles.map((article) => (
@@ -149,13 +136,13 @@ export default function Home() {
                     <p className="eyebrow article-meta">
                       {article.category} <time dateTime={article.date}>{publicationDate.format(new Date(article.date))}</time>
                     </p>
-                    <h3><a href={article.href}>{article.title} <span aria-hidden="true">↗</span></a></h3>
+                    <h3><a href={article.href}>{article.title}</a></h3>
                     <p>{article.description}</p>
                   </article>
                 ))}
               </div>
             </div>
-            <a className="text-link more-writing" href={medium}>More writing on Medium <span aria-hidden="true">↗</span></a>
+            <a className="text-link more-writing" href={medium}>More writing on Medium</a>
           </div>
         </section>
 
@@ -163,24 +150,26 @@ export default function Home() {
           <div className="shell split-layout">
             <h2 id="about-title">About me</h2>
             <div className="body-copy">
-              <p>I started in IT support, where I learned how people and systems work day to day. In security operations, that experience helps me ask whether something unusual reflects a real threat or an ordinary part of the job.</p>
-              <p>I now build repeatable workflows across threat hunting, intelligence, OSINT, authorized web application testing, and incident investigation. I write up findings so another analyst can follow the reasoning and a system owner can act on it.</p>
-              <a className="button button-secondary" href={cvRequest}>Request CV access <span aria-hidden="true">↗</span></a>
+              <p>I came to security operations through IT support. It taught me what normal looks like in a real environment, which still matters when I’m investigating suspicious activity or deciding whether an alert warrants escalation.</p>
+              <p>My work spans SIEM engineering, incident response, and authorized web application testing. I build intelligence workflows with OpenCTI and MISP and automate repeatable tasks so analysts can spend more time weighing evidence.</p>
+              <div className="cv-panel" id="cv" tabIndex={-1}>
+                <a className="button button-secondary" href={cvUrl} download>Download CV</a>
+              </div>
             </div>
           </div>
         </section>
 
         <section className="section contact-section" id="contact" tabIndex={-1} aria-labelledby="contact-title">
           <div className="shell split-layout">
-            <h2 id="contact-title">Open a <em>channel</em></h2>
+            <h2 id="contact-title">Open a <em>channel.</em></h2>
             <div className="body-copy">
-              <p>Available for freelance projects and cybersecurity roles worldwide. I work across threat hunting, threat intelligence, web application security, OSINT, and incident investigation. Have a role or a clearly scoped project in mind? Let’s talk.</p>
+              <p>Available for cybersecurity roles, research collaborations, and freelance work worldwide. For OSINT projects, I can investigate suspected brand impersonation and verify suspicious public content.</p>
               <div className="actions">
-                <a className="button button-primary" href={`mailto:${email}?subject=Cybersecurity%20role%20or%20collaboration`}>GET IN TOUCH <span aria-hidden="true">↗</span></a>
+                <a className="button button-primary" href={`mailto:${email}?subject=Cybersecurity%20role%20or%20collaboration`}>Get in touch</a>
               </div>
               <ul className="profile-links">
                 {profiles.map(({ label, href }) => (
-                  <li key={href}><a className="text-link" href={href}>{label} <span aria-hidden="true">↗</span></a></li>
+                  <li key={href}><a className="text-link" href={href}>{label}</a></li>
                 ))}
               </ul>
             </div>

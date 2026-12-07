@@ -1,56 +1,18 @@
 "use client";
 
-import { useEffect, useRef, useState } from "react";
+import { useRef, useState } from "react";
 
 const links = [
   ["Work", "#projects"],
   ["Approach", "#method"],
   ["Research", "#research"],
   ["About", "#about"],
-  ["Contact", "#contact"],
 ];
 
-export default function Navbar() {
+export default function Navbar({ cvUrl }: { cvUrl: string }) {
   const [menuOpen, setMenuOpen] = useState(false);
   const [lightTheme, setLightTheme] = useState(false);
   const button = useRef<HTMLButtonElement>(null);
-  const pointer = useRef<SVGCircleElement>(null);
-
-  useEffect(() => {
-    const circle = pointer.current;
-    const canShow = window.matchMedia("(hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference)");
-    if (!circle) return;
-
-    function hidePointer() {
-      circle?.removeAttribute("data-visible");
-    }
-
-    function movePointer(event: PointerEvent) {
-      if (!circle || !canShow.matches || event.pointerType !== "mouse") {
-        hidePointer();
-        return;
-      }
-      circle.setAttribute("cx", String(event.clientX));
-      circle.setAttribute("cy", String(event.clientY));
-      const interactive = event.target instanceof Element && event.target.closest("a, button, input");
-      circle.setAttribute("r", interactive ? "13" : "9");
-      circle.setAttribute("data-visible", "");
-    }
-
-    window.addEventListener("pointermove", movePointer, { passive: true });
-    document.documentElement.addEventListener("pointerleave", hidePointer);
-    window.addEventListener("blur", hidePointer);
-    window.addEventListener("keydown", hidePointer);
-    canShow.addEventListener("change", hidePointer);
-
-    return () => {
-      window.removeEventListener("pointermove", movePointer);
-      document.documentElement.removeEventListener("pointerleave", hidePointer);
-      window.removeEventListener("blur", hidePointer);
-      window.removeEventListener("keydown", hidePointer);
-      canShow.removeEventListener("change", hidePointer);
-    };
-  }, []);
 
   function closeMenu() {
     setMenuOpen(false);
@@ -91,11 +53,10 @@ export default function Navbar() {
           {links.map(([label, href]) => (
             <a href={href} key={href} onClick={closeMenu}>{label}</a>
           ))}
+          <a href={cvUrl} download onClick={closeMenu}>Download CV</a>
+          <a href="#contact" onClick={closeMenu}>Open a channel</a>
         </div>
       </nav>
-      <svg className="pointer-halo" aria-hidden="true" focusable="false">
-        <circle ref={pointer} r="9" />
-      </svg>
     </header>
   );
 }

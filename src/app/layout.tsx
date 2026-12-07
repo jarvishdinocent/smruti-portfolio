@@ -1,12 +1,12 @@
 import type { Metadata, Viewport } from "next";
 import { headers } from "next/headers";
 import "./globals.css";
-import { portrait, profiles } from "./portfolio-content";
+import { heroLandscape, profiles } from "./portfolio-content";
 
 const site = "https://smrutiranjanpradhan.co.in";
 const name = "Smruti Ranjan Pradhan";
 const title = name + " | Independent Security Researcher";
-const description = "Smruti Ranjan Pradhan is an independent security researcher and cybersecurity analyst in Odisha, India. His work spans threat hunting, DFIR, and SOC automation.";
+const description = "Smruti Ranjan Pradhan is an independent security researcher in Odisha, India. Explore his work in threat hunting, threat intelligence, incident investigation, and SOC automation.";
 
 const person = {
   "@type": "Person",
@@ -14,7 +14,6 @@ const person = {
   name,
   url: site,
   jobTitle: "Independent Security Researcher",
-  image: site + portrait,
   sameAs: profiles.map(({ href }) => href),
   description,
 };
@@ -36,7 +35,7 @@ export const metadata: Metadata = {
     url: "/",
     title,
     description,
-    images: [{ url: portrait, width: 1120, height: 840, alt: "Portrait of " + name }],
+    images: [{ url: heroLandscape, alt: "Mountain ridges at dawn" }],
   },
   twitter: { card: "summary_large_image" },
   title,
@@ -44,7 +43,7 @@ export const metadata: Metadata = {
 };
 
 export const viewport: Viewport = {
-  themeColor: "#101f1a",
+  themeColor: "#0a201e",
 };
 
 export default async function RootLayout({ children }: LayoutProps<"/">) {

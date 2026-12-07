@@ -24,7 +24,16 @@ const nextConfig: NextConfig = {
     },
   },
   async headers() {
-    return [{ source: "/:path*", headers: securityHeaders }];
+    return [
+      { source: "/:path*", headers: securityHeaders },
+      {
+        source: "/Smruti-Ranjan-Pradhan-CV.pdf",
+        headers: [{
+          key: "Content-Disposition",
+          value: 'attachment; filename="Smruti-Ranjan-Pradhan-CV.pdf"',
+        }],
+      },
+    ];
   },
 };
 
